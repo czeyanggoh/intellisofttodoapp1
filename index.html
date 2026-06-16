@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..560&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="avatar">😊</div>
+        <div class="profile">
+          <div class="profile-name">My Tasks</div>
+          <div class="profile-sub">Local account</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="icon-search">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search" autocomplete="off" />
+      </div>
+
+      <nav class="smart-lists" id="smartLists">
+        <!-- smart lists injected here -->
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <nav class="custom-lists" id="customLists">
+        <!-- custom lists injected here -->
+      </nav>
+
+      <button class="add-list-btn" id="addListBtn">
+        <span class="plus">+</span> New list
+      </button>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content" id="content">
+      <header class="content-header" id="contentHeader">
+        <button class="menu-toggle" id="menuToggle" title="Toggle sidebar">☰</button>
+        <div class="header-titles">
+          <h1 class="list-title" id="listTitle">My Day</h1>
+          <div class="list-date" id="listDate"></div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="sortBtn" title="Sort">⇅ Sort</button>
+        </div>
+      </header>
+
+      <div class="task-area">
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="completed-section" id="completedSection" hidden>
+          <button class="completed-toggle" id="completedToggle">
+            <span class="chevron" id="completedChevron">▾</span>
+            Completed <span class="completed-count" id="completedCount">0</span>
+          </button>
+          <ul class="task-list" id="completedList"></ul>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-illustration">✓</div>
+          <p class="empty-title">Focus on your day</p>
+          <p class="empty-sub">Add tasks to get started.</p>
+        </div>
+      </div>
+
+      <div class="add-bar" id="addBar">
+        <span class="add-circle">+</span>
+        <input type="text" id="newTaskInput" placeholder="Add a task" autocomplete="off" />
+      </div>
+    </main>
+
+    <!-- Detail pane -->
+    <aside class="detail-pane" id="detailPane" hidden>
+      <div class="detail-main">
+        <div class="detail-task-head">
+          <button class="circle-check" id="detailCheck" title="Mark complete"></button>
+          <input type="text" id="detailTitle" class="detail-title-input" />
+          <button class="star-btn" id="detailStar" title="Mark as important">☆</button>
+        </div>
+
+        <div class="detail-steps" id="detailSteps"></div>
+        <div class="add-step">
+          <span class="add-circle small">+</span>
+          <input type="text" id="newStepInput" placeholder="Add step" autocomplete="off" />
+        </div>
+
+        <button class="detail-action" id="myDayAction">
+          <span class="da-icon">☀️</span> Add to My Day
+        </button>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-action-row">
+          <span class="da-icon">📅</span>
+          <input type="date" id="detailDue" class="date-input" />
+          <button class="clear-due" id="clearDue" title="Remove due date" hidden>✕</button>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-note">
+          <textarea id="detailNote" placeholder="Add note"></textarea>
+        </div>
+      </div>
+
+      <footer class="detail-footer">
+        <button class="icon-btn" id="closeDetail" title="Hide detail">›</button>
+        <span class="created-text" id="createdText"></span>
+        <button class="icon-btn delete-btn" id="deleteTask" title="Delete task">🗑</button>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
